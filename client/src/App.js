@@ -32,62 +32,30 @@ const App = () => {
           <NavbarWrapper />
           <ScrollToTop />
           <Routes>
-            {/* ── Public routes ── */}
+            {/* Public routes (no login required) */}
             <Route path="/login"    element={<Login />}    />
             <Route path="/register" element={<Register />} />
-            <Route path="/privacy"  element={<><div style={{ padding: "2rem" }}><Privacy /></div></>} />
-            <Route path="/about"    element={<><div style={{ padding: "2rem" }}><About /></div></>} />
-
-            {/* ── Public landing page ── */}
             <Route path="/" element={<Home />} />
+            <Route path="/about"      element={<><div style={{ padding: "2rem" }}><About /></div></>} />
+            <Route path="/privacy"    element={<><div style={{ padding: "2rem" }}><Privacy /></div></>} />
+            <Route path="/syllabus"   element={<div style={{ padding: "2rem" }}><Syllabus /></div>} />
+            <Route path="/notes"      element={<div style={{ padding: "2rem" }}><Notes /></div>} />
+            <Route path="/pyqs"       element={<div style={{ padding: "2rem" }}><PYQs /></div>} />
+            <Route path="/analytics"  element={<div style={{ padding: "2rem" }}><Analytics /></div>} />
+            <Route path="/faq"        element={<div style={{ padding: "2rem" }}><Faq /></div>} />
+            <Route path="/feedback"   element={<div style={{ padding: "2rem" }}><Feedback /></div>} />
+            <Route path="/contact"    element={<div style={{ padding: "2rem" }}><Contact /></div>} />
+            <Route path="/contribute" element={<div style={{ padding: "2rem" }}><Contribute /></div>} />
+
+            {/* Protected routes (require login) */}
             <Route path="/tasks" element={
               <ProtectedRoute>
                 <div style={{ padding: "2rem" }}><Todo /></div>
               </ProtectedRoute>
             } />
-            <Route path="/syllabus" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Syllabus /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/notes" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Notes /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/pyqs" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><PYQs /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/analytics" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Analytics /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/faq" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Faq /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/feedback" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Feedback /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/contribute" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Contribute /></div>
-              </ProtectedRoute>
-            } />
             <Route path="/mindmap" element={
               <ProtectedRoute>
                 <div style={{ padding: "2rem" }}><MindMapEditor /></div>
-              </ProtectedRoute>
-            } />
-            <Route path="/contact" element={
-              <ProtectedRoute>
-                <div style={{ padding: "2rem" }}><Contact /></div>
               </ProtectedRoute>
             } />
             <Route path="/profile" element={
